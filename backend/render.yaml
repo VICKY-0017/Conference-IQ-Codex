@@ -1,14 +1,23 @@
+# Free-plan friendly. The SQLite file lives on the instance's ephemeral filesystem, so data resets
+# when the service restarts or redeploys. The primary dataset is re-seeded automatically on start.
+# For data that survives restarts, switch to a paid plan, add a Disk and set
+# DATABASE_URL=sqlite:////opt/render/project/src/data/conferenceiq.db (see README).
 services:
   - type: web
     name: conferenceiq-api
     runtime: python
+    plan: free
+    rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.7
       - key: DATABASE_URL
-        value: sqlite:///./data/conferenceiq.db
+        value: sqlite:///./conferenceiq.db
       - key: CORS_ORIGINS
-        sync: false          # set this in the Render dashboard to your Vercel URL
+        sync: false          # set in the Render dashboard to your Vercel URL
       - key: LOG_LEVEL
         value: INFO
       - key: SEED_ON_STARTUP
@@ -17,7 +26,3 @@ services:
         value: "15"
       - key: SCHEDULER_NODE_LIMIT
         value: "200000"
-    disk:
-      name: conferenceiq-data
-      mountPath: /opt/render/project/src/data
-      sizeGB: 1
