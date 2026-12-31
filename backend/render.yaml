@@ -17,8 +17,7 @@ services:
       - key: DATABASE_URL
         value: sqlite:////tmp/conferenceiq.db
       - key: CORS_ORIGINS
-        sync: false          # set in the Render dashboard to your Vercel URL
-        # e.g. https://conference-iq-codex.vercel.app
+        value: https://conference-iq-codex.vercel.app
       - key: LOG_LEVEL
         value: INFO
       - key: SEED_ON_STARTUP
