@@ -15,7 +15,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.14.7
       - key: DATABASE_URL
-        value: sqlite:///./conferenceiq.db
+        value: sqlite:////tmp/conferenceiq.db
       - key: CORS_ORIGINS
         sync: false          # set in the Render dashboard to your Vercel URL
       - key: LOG_LEVEL
