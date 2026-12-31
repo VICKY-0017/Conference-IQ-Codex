@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.pyc
+backend/.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.sqlite3
+
+# Env
+.env
+
+# Build output
+frontend/dist/
+frontend/.logs/
+backend/.logs/
+backend/data/
+backend/*.db
+backend/.logs/
+
+# Screenshots (committed for docs)
+# docs/screenshots/ — keep this
+
+# Playwright browser binaries — not needed in repo
+backend/.venv/
+backend/.venv
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.logs/
+backend/.logs/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/

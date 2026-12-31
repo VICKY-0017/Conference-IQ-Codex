@@ -1,0 +1,2 @@
+# Only needed for scripts/screenshots.py and scripts/verify_all.py. Drives the installed Microsoft Edge.
+playwright

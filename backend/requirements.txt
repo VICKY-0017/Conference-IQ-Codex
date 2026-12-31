@@ -1,0 +1,12 @@
+# Pinned to versions verified to install on Python 3.14.7 (see ENVIRONMENT.md)
+fastapi==0.170.8
+starlette==1.11.2
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.5
+SQLAlchemy==2.1.10
+# Testing
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.29.0

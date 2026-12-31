@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Design tokens. The "indigo" scale is remapped to the ConferenceIQ teal accent, so every existing
+   indigo utility picks up the brand colour. 600+ are dark enough for white text (WCAG AA). */
+@theme {
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, -apple-system, Roboto, sans-serif;
+  --color-indigo-50: #effcf9;
+  --color-indigo-100: #d3f6ee;
+  --color-indigo-200: #a8ebde;
+  --color-indigo-300: #6fd9c9;
+  --color-indigo-400: #2dbdae;
+  --color-indigo-500: #0f9a8e;
+  --color-indigo-600: #0f766e;
+  --color-indigo-700: #115e59;
+  --color-indigo-800: #134e4a;
+  --color-navy-800: #12233d;
+  --color-navy-900: #0b1830;
+  --color-navy-950: #071022;
+  --animate-rise: rise .35s cubic-bezier(.2,.7,.3,1) both;
+  --animate-pop: pop .2s ease-out both;
+  @keyframes rise { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+  @keyframes pop { from { opacity: 0; transform: scale(.97) } to { opacity: 1; transform: none } }
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-slate-50 text-slate-800 antialiased; font-feature-settings: "cv05", "ss01"; }
+h1, h2, h3 { letter-spacing: -0.012em; }
+table thead th { font-weight: 600; letter-spacing: .04em; }
+
+:focus-visible { outline: 2px solid var(--color-indigo-500); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: -999px; top: 0; z-index: 100; }
+.skip-link:focus { left: 8px; top: 8px; @apply rounded-lg bg-white px-4 py-2 text-sm font-medium shadow-lg; }
+
+#main { background-image: radial-gradient(60rem 30rem at 100% -5rem, rgb(45 189 174 / .10), transparent 70%), radial-gradient(40rem 26rem at -10rem 20%, rgb(37 99 235 / .06), transparent 70%); }
+select, input, textarea { background-color: #fff; }
+tbody tr { transition: background-color .15s; }
+
+/* charts */
+.recharts-cartesian-grid line { stroke: #e2e8f0; stroke-dasharray: 3 4; }
+.recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: #cbd5e1; }
+.recharts-cartesian-axis-tick-value { font-size: 11px; fill: #64748b; }
+.recharts-legend-item-text { font-size: 12px; color: #475569 !important; }
+.recharts-default-tooltip { border: 0 !important; border-radius: 12px; font-size: 12px; box-shadow: 0 12px 32px -8px rgb(11 24 48 / .25); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .print-page { padding: 0 !important; }
+  table { page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  @page { size: landscape; margin: 10mm; }
+}
